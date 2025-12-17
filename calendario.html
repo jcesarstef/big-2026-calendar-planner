@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Big Calendar 2026 - High Res</title>
+    <style>
+        /* Configurações de página para impressão profissional */
+        @page {
+            size: A3 landscape;
+            margin: 0.5cm;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: white;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a73e8;
+            font-size: 40px;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            border: 2px solid #1a73e8;
+        }
+
+        th, td {
+            border: 1px solid #1a73e8;
+            height: 60px; /* Altura da célula */
+            position: relative;
+            padding: 0;
+        }
+
+        /* Cabeçalho superior (1-31) */
+        .header-day {
+            background-color: #f0f4f8;
+            color: #1a73e8;
+            font-size: 12px;
+            font-weight: bold;
+            height: 30px;
+        }
+
+        /* Coluna lateral dos Meses */
+        .month-label {
+            font-size: 18px;
+            font-weight: 900;
+            color: #1a73e8;
+            width: 70px;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        /* Número do dia no canto superior direito */
+        .day-number {
+            position: absolute;
+            top: 3px;
+            right: 4px;
+            font-size: 10px;
+            color: #1a73e8;
+            font-weight: bold;
+        }
+
+        /* Finais de semana em azul clarinho */
+        .weekend {
+            background-color: #e3f2fd !important;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Células de dias que não existem (ex: 30 de fevereiro) */
+        .invalid-day {
+            background-color: #f5f5f5;
+            border: 1px solid #d0d0d0;
+        }
+
+        .no-print {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 10px 30px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        @media print {
+            .no-print { display: none; }
+            body { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="no-print" onclick="window.print()">IMPRIMIR CALENDÁRIO</button>
+
+    <h1>THE BIG CALENDAR 2026</h1>
+    
+    <table id="calendar">
+        <thead>
+            <tr id="header-row">
+                <th class="month-label">2026</th>
+                </tr>
+        </thead>
+        <tbody id="calendar-body">
+            </tbody>
+    </table>
+
+    <script>
+        const months = [
+            { name: "JAN", days: 31 }, { name: "FEV", days: 28 }, { name: "MAR", days: 31 },
+            { name: "ABR", days: 30 }, { name: "MAI", days: 31 }, { name: "JUN", days: 30 },
+            { name: "JUL", days: 31 }, { name: "AGO", days: 31 }, { name: "SET", days: 30 },
+            { name: "OUT", days: 31 }, { name: "NOV", days: 30 }, { name: "DEZ", days: 31 }
+        ];
+
+        const headerRow = document.getElementById('header-row');
+        const body = document.getElementById('calendar-body');
+
+        // Criar o topo com números de 1 a 31
+        for (let i = 1; i <= 31; i++) {
+            const th = document.createElement('th');
+            th.className = 'header-day';
+            th.innerText = i;
+            headerRow.appendChild(th);
+        }
+
+        // Gerar cada linha do mês
+        months.forEach((month, mIndex) => {
+            const tr = document.createElement('tr');
+            
+            const tdMonth = document.createElement('td');
+            tdMonth.className = 'month-label';
+            tdMonth.innerText = month.name;
+            tr.appendChild(tdMonth);
+
+            for (let d = 1; d <= 31; d++) {
+                const td = document.createElement('td');
+                
+                if (d <= month.days) {
+                    // Adiciona o número no canto superior direito
+                    const spanNum = document.createElement('span');
+                    spanNum.className = 'day-number';
+                    spanNum.innerText = d;
+                    td.appendChild(spanNum);
+
+                    // Identifica se é fim de semana (Sáb=6, Dom=0) em 2026
+                    const date = new Date(2026, mIndex, d);
+                    const dayOfWeek = date.getDay();
+                    if (dayOfWeek === 0 || dayOfWeek === 6) {
+                        td.classList.add('weekend');
+                    }
+                } else {
+                    td.classList.add('invalid-day');
+                }
+                
+                tr.appendChild(td);
+            }
+            body.appendChild(tr);
+        });
+    </script>
+</body>
+</html>
